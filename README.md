@@ -1,0 +1,47 @@
+# 沐沐雨的装饰 · Mumuyu's Decor
+
+Minecraft **1.20.1 · Forge** 装饰方块模组：把 Blockbench 导出的基岩版实体模型（`.geo.json`）+ 贴图做成可放置的装饰方块。
+
+配套的装饰包编辑器见 [decor-packager-v3](../decor-packager-v3)。
+
+## 特性
+
+- 读取 `config/mumuyu_decor/custom/<包>/` 下的装饰包（`pack.json`、`blocks/*.json`、`assets/...`），运行时烘焙成方块模型 / 方块实体渲染
+- 两种渲染方式：`block_model`（省资源）/ `block_entity`（可发光、动画）
+- 体积 1×1×1 ~ 4×4×4，可多格摆放
+- 放置朝向：`player_facing_45` / `player_facing_90` / 固定
+- **命名骨骼前缀**：
+  - `ysmGlow` / `mmydGlow` —— 发光面
+  - `mmydCol` —— 碰撞盒（该骨骼下的 cube 作为碰撞形状）
+  - `mmysit` —— 座位（玩家右键坐下）
+- 旋转过的碰撞 cube 用体素化近似（精度 4~128，默认 16，`shape.voxel` 可调）
+- 加载失败会在标题页弹窗提示（按包装汇总）
+- 命令：`/mumuyu_decor list`、`/mumuyu_decor info <pack>`（别名 `/mmyd`）
+- 可选 **Distant Horizons** 集成（编译期 `compileOnly`，不装 DH 也能正常运行）
+
+## 装饰包
+
+用打包器生成（见上面的配套仓库），也可以手写 `pack.json` / `blocks/*.json`。
+字段说明见 [docs/装饰包开发指南.md](docs/装饰包开发指南.md)。
+
+## 构建
+
+需要 **JDK 17** 与 **Gradle 8.1.1+**：
+
+```powershell
+# Windows 一键
+powershell -ExecutionPolicy Bypass -File build.ps1
+
+# 或者手动
+gradle build
+```
+
+产物：`build/libs/mumuyu_decor-1.0.0.jar`。
+
+> `libs/DistantHorizons-api.jar` 只在编译期用于对接 Distant Horizons，不打包进模组。
+
+## 许可
+
+[PolyForm Noncommercial License 1.0.0](LICENSE) —— **仅限非商业用途**（禁止商业使用、再分发时需保留协议与版权声明）；商业授权请另行联系作者。
+
+> **额外许可**：允许将本模组收录、分发到任意整合包（含 CurseForge / Modrinth 等平台），无需另行授权。
