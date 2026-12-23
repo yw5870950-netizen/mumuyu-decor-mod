@@ -7,7 +7,7 @@ Mumuyu's Decor是一款Minecraft **1.20.1 · Forge** 的装饰方块模组，作
 ## 特性
 
 - 读取 `config/mumuyu_decor/custom/<包>/` 下的装饰包（`pack.json`、`blocks/*.json`、`assets/...`），运行时烘焙成方块模型 / 方块实体渲染
-- 两种渲染方式：`block_model`（省资源）/ `block_entity`（可发光、动画）
+- 两种渲染方式：`block_model`（省资源）/ `block_entity`（可发光，动画功能计划中）
 - 体积 1×1×1 ~ 4×4×4，可多格摆放
 - 放置朝向：`player_facing_45` / `player_facing_90` / 固定
 - **cube与骨骼命名前缀**：
