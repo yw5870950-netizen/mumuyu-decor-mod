@@ -1,6 +1,6 @@
 # 沐沐雨的装饰 · Mumuyu's Decor
 
-Mumuyu's Decor是一款Minecraft **1.20.1 · Forge** 的装饰方块模组，作用是：可以把 Blockbench 导出的基岩版实体模型（`.geo.json`）+ 贴图做成可放置的装饰方块。并配有了自带的可视化打包器，只需要制作好（`.geo.json`）格式模型以及贴图后物品的其余效果都可以在打包器中编辑并一键导出。导出的文件夹可以直接放置到 `config/mumuyu_decor/custom/<包>/`下作为mod读取并使用的装饰模型。
+Mumuyu's Decor是一款Minecraft **1.20.1 · Forge** 的装饰方块模组，作用是：可以把 Blockbench 导出的基岩版实体模型+ 贴图做成可放置的装饰方块。并配有了自带的可视化打包器，只需要制作好（`.geo.json`）格式模型以及贴图后物品的其余效果都可以在打包器中编辑并一键导出。导出的文件夹可以直接放置到 `config/mumuyu_decor/custom/<包>/`下作为mod读取并使用的装饰模型。
 
 配套的装饰包编辑器见 [decor-packager-v3](../decor-packager-v3)。
 
