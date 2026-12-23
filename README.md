@@ -1,6 +1,6 @@
 # 沐沐雨的装饰 · Mumuyu's Decor
 
-Minecraft **1.20.1 · Forge** 装饰方块模组：把 Blockbench 导出的基岩版实体模型（`.geo.json`）+ 贴图做成可放置的装饰方块。
+Mumuyu's Decor是一款Minecraft **1.20.1 · Forge** 的装饰方块模组，作用是：可以把 Blockbench 导出的基岩版实体模型（`.geo.json`）+ 贴图做成可放置的装饰方块。并配有了自带的可视化打包器，只需要制作好（`.geo.json`）格式模型以及贴图后物品的其余效果都可以在打包器中编辑并一键导出。导出的文件夹可以直接放置到 `config/mumuyu_decor/custom/<包>/`下作为mod读取并使用的装饰模型。
 
 配套的装饰包编辑器见 [decor-packager-v3](../decor-packager-v3)。
 
@@ -10,10 +10,10 @@ Minecraft **1.20.1 · Forge** 装饰方块模组：把 Blockbench 导出的基�
 - 两种渲染方式：`block_model`（省资源）/ `block_entity`（可发光、动画）
 - 体积 1×1×1 ~ 4×4×4，可多格摆放
 - 放置朝向：`player_facing_45` / `player_facing_90` / 固定
-- **命名骨骼前缀**：
+- **cube与骨骼命名前缀**：
   - `ysmGlow` / `mmydGlow` —— 发光面
-  - `mmydCol` —— 碰撞盒（该骨骼下的 cube 作为碰撞形状）
-  - `mmysit` —— 座位（玩家右键坐下）
+  - `mmydCol` —— 碰撞盒（该骨骼下的 cube 作为碰撞形状，且默认不进行渲染）
+  - `mmysit` —— 座位（玩家右键坐下时的定位标，没有该骨骼则不可坐在模型上）
 - 旋转过的碰撞 cube 用体素化近似（精度 4~128，默认 16，`shape.voxel` 可调）
 - 加载失败会在标题页弹窗提示（按包装汇总）
 - 命令：`/mumuyu_decor list`、`/mumuyu_decor info <pack>`（别名 `/mmyd`）
