@@ -83,6 +83,20 @@ public final class Cooker {
         writeJson(gen.resolve("pack.mcmeta"), mcmeta);
     }
 
+    /** 有些 .geo.json 被导出成 main.json 之类的名字：按内容嗅探（含 minecraft:geometry 即按 geo 处理）。 */
+    private static boolean isGeo(DecorPack pack, BlockDefinition def, String modelLower) {
+        if (modelLower.endsWith(".geo.json")) return true;
+        if (!modelLower.endsWith(".json")) return false;
+        Path f = pack.root.resolve(def.model);
+        if (!Files.isRegularFile(f)) return false;
+        try (java.io.Reader r = Files.newBufferedReader(f, java.nio.charset.StandardCharsets.UTF_8)) {
+            char[] buf = new char[8192];
+            int n = r.read(buf);
+            if (n <= 0) return false;
+            return new String(buf, 0, n).contains("minecraft:geometry");
+        } catch (Exception e) { return false; }
+    }
+
     private static void cookBlock(DecorPack pack, BlockDefinition def, Path gen, Map<String, JsonArray> atlasSprites) throws Exception {
         String ns = pack.manifest.namespace;
         String modelName = def.id;
@@ -99,7 +113,7 @@ public final class Cooker {
         } else if (model.endsWith(".bbmodel")) {
             RawModel raw = BbModelParser.parse(pack.root.resolve(def.model));
             dsm = buildDsm(raw, pack, def, gen, atlasSprites);
-        } else if (model.endsWith(".geo.json")) {
+        } else if (isGeo(pack, def, model)) {
             boolean geoBlockModel = DecorConfig.resolveBlockModel(def.render);
             def.useBlockModel = geoBlockModel;
             if (geoBlockModel) {

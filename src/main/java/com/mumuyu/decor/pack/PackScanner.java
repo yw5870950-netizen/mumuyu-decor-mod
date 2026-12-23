@@ -65,7 +65,13 @@ public final class PackScanner {
             Path manifestFile = root.resolve("mumuyu_decor.json");
             PackManifest manifest;
             if (Files.isRegularFile(manifestFile)) {
-                manifest = new PackManifest(parse(manifestFile));
+                JsonObject mo = parse(manifestFile);
+                manifest = new PackManifest(mo);
+                String rawId = JsonUtil.str(mo, "id", "pack");
+                if (!manifest.id.equals(JsonUtil.sanitizeId(rawId))) {
+                    LOG.warn("[mumuyu_decor] 包 \"{}\" 的 id \"{}\" 含非法字符，已按 \"{}\" 处理（id 只能用英文小写/数字/下划线等）",
+                            root.getFileName(), rawId, manifest.id);
+                }
             } else if (importMode) {
                 manifest = PackManifest.defaults(sanitizeDirName(root));
             } else {

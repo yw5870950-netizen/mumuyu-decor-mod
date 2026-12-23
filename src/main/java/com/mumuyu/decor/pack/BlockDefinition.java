@@ -84,7 +84,9 @@ public final class BlockDefinition {
     }
 
     public BlockDefinition(JsonObject o) {
-        this.id = JsonUtil.sanitizeId(JsonUtil.str(o, "id", ""));
+        String bid = JsonUtil.sanitizeId(JsonUtil.str(o, "id", ""));
+        if (bid.isEmpty()) bid = "block";
+        this.id = bid;
         JsonObject nm = JsonUtil.obj(o.get("name"));
         this.nameZh = JsonUtil.str(nm, "zh_cn", this.id);
         this.nameEn = JsonUtil.str(nm, "en_us", this.id);

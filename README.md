@@ -22,7 +22,9 @@ Mumuyu's Decor是一款Minecraft **1.20.1 · Forge** 的装饰方块模组，作
 ## 装饰包
 
 用打包器生成（见上面的配套仓库），也可以手写 `pack.json` / `blocks/*.json`。
-字段说明见 [docs/装饰包开发指南.md](docs/装饰包开发指南.md)。
+**新手先看** → [docs/装饰包快速上手.md](docs/装饰包快速上手.md)（10 分钟从建模到进游戏）
+
+完整字段说明 → [docs/装饰包开发指南.md](docs/装饰包开发指南.md)
 
 ## 构建
 

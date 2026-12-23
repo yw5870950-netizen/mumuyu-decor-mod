@@ -14,8 +14,12 @@ public final class PackManifest {
 
     public PackManifest(JsonObject o) {
         this.spec = JsonUtil.integer(o, "spec", 1);
-        this.id = JsonUtil.sanitizeId(JsonUtil.str(o, "id", "pack"));
-        this.namespace = JsonUtil.sanitizeId(JsonUtil.str(o, "namespace", this.id));
+        String id0 = JsonUtil.sanitizeId(JsonUtil.str(o, "id", "pack"));
+        if (id0.isEmpty()) id0 = "pack";
+        this.id = id0;
+        String ns0 = JsonUtil.sanitizeId(JsonUtil.str(o, "namespace", this.id));
+        if (ns0.isEmpty()) ns0 = this.id;
+        this.namespace = ns0;
         this.name = JsonUtil.str(o, "name", this.id);
         this.version = JsonUtil.str(o, "version", "1.0.0");
         this.loadOrder = JsonUtil.integer(o, "load_order", 100);
