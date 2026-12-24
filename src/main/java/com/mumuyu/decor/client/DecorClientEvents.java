@@ -30,7 +30,10 @@ public final class DecorClientEvents {
                 RenderType type = renderType(b.def.layer);
                 ItemBlockRenderTypes.setRenderLayer(b, type);
             }
-            com.mumuyu.decor.client.dh.DecorDhHooks.init();
+            // DH 集成是可选的：没放 DH API jar 时这个类不存在，用反射安全调用
+            try {
+                Class.forName("com.mumuyu.decor.client.dh.DecorDhHooks").getMethod("init").invoke(null);
+            } catch (Throwable ignored) {}
             if (DecorRegistration.BE_TYPE != null) {
                 BlockEntityRenderers.register(DecorRegistration.BE_TYPE, DecorBlockEntityRenderer::new);
             }

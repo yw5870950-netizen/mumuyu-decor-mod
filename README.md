@@ -40,7 +40,7 @@ gradle build
 
 产物：`build/libs/mumuyu_decor-1.0.0.jar`。
 
-> `libs/DistantHorizons-api.jar` 只在编译期用于对接 Distant Horizons，不打包进模组。
+> `libs/DistantHorizons-api.jar` 只在编译期用于对接 Distant Horizons，不打包进模组。**仓库里没有提交它**（体积 24MB）；没有它也能直接构建（会自动跳过 DH 集成），需要 DH 集成时把 Distant Horizons 2.4.5 的 API jar 放进 `libs/` 即可。
 
 ## 许可
 

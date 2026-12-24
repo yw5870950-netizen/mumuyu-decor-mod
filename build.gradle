@@ -39,10 +39,20 @@ repositories {
     maven { url = 'https://maven.minecraftforge.net/' }
 }
 
+def dhApiJar = file('libs/DistantHorizons-api.jar')
+
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     // Distant Horizons API：仅编译期使用（compileOnly），运行期没有 DH 也完全正常
-    compileOnly files('libs/DistantHorizons-api.jar')
+    if (dhApiJar.exists()) {
+        compileOnly files(dhApiJar)
+    }
+}
+
+// 没放 DH 的 API jar 时：跳过整个 DH 集成（client/dh 包），其余功能不受影响
+if (!dhApiJar.exists()) {
+    sourceSets.main.java.exclude 'com/mumuyu/decor/client/dh/**'
+    logger.lifecycle('[mumuyu_decor] 未找到 libs/DistantHorizons-api.jar，已跳过 Distant Horizons 集成')
 }
 
 tasks.named('processResources', ProcessResources).configure {
